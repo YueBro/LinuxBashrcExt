@@ -15,7 +15,9 @@ function ccd()
 {
     _SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-    cd $1
+    if [[ $# -ge 1 ]]; then
+        cd $1
+    fi
 
     env_name=$(python3 ${_SCRIPT_DIR}/detector.py $(pwd))
 
